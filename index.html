@@ -415,6 +415,9 @@
       .card {
         padding: 20px;
         margin: 10px;
+        /* 提高移动端卡片透明度 */
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.35);
       }
       
       .ribbon {
@@ -429,30 +432,69 @@
       
       .flame {
         height: 14px;
+        /* 增强火焰亮度 */
+        box-shadow: 0 0 20px rgba(255, 165, 0, 0.9);
       }
       
       .Main-text {
         padding: 1em;
         margin: 1.2em 0;
+        /* 提高主文本区域亮度 */
+        background: linear-gradient(135deg, rgba(255, 209, 102, 0.2), rgba(255, 107, 107, 0.15));
+      }
+      
+      /* 增强文字对比度 */
+      .wish {
+        color: #f0f7fa;
+        opacity: 1;
+      }
+      
+      /* 增加星星大小和亮度 */
+      .star {
+        width: 3px;
+        height: 3px;
+      }
+      
+      /* 增强背景光效 */
+      .shine {
+        background: radial-gradient(600px 200px at 10% 0%, rgba(255,255,255,.3), transparent 50%), 
+                    radial-gradient(600px 200px at 90% 100%, rgba(255,255,255,.2), transparent 60%);
       }
     }
     
     @media (max-width: 480px) {
       h1 {
         font-size: clamp(24px, 8vw, 48px);
+        /* 增强标题发光效果 */
+        animation: titleGlowMobile 2s ease-in-out infinite alternate;
+      }
+      
+      @keyframes titleGlowMobile {
+        from { filter: drop-shadow(0 0 15px rgba(255, 209, 102, 0.7)); }
+        to { filter: drop-shadow(0 0 25px rgba(255, 209, 102, 0.9)); }
       }
       
       .btn {
         padding: 12px 20px;
         font-size: 16px;
+        /* 提高按钮亮度 */
+        background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.1));
       }
       
       .cake-text {
         font-size: 14px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
       }
       
       .Main-text p {
         font-size: clamp(16px, 4vw, 20px);
+        /* 增强主文本发光效果 */
+        text-shadow: 0 2px 10px rgba(255, 209, 102, 0.2);
+      }
+      
+      /* 进一步增强移动端背景亮度 */
+      body {
+        background: linear-gradient(135deg, #142830 0%, #254654 50%, #32647a 100%);
       }
     }
   </style>
@@ -493,8 +535,7 @@
     <div class="card">
       <div class="shine"></div>
       <div class="ribbon">HAPPY BIRTHDAY</div>
-      <h1>生日快乐!</h1>
-      <h1><span class="type">小袁同学</span></h1>
+      <h1>生日快乐，<span class="type">小袁同学</span></h1>
       <div class="name-badge"><span class="dot"></span> 遥叩芳辰，生辰吉乐 </div>
       <div class="sub">愿君千万岁，无岁不逢春</div> 
       <div class="wish"> <p>在这特别如歌的日子，谨以温柔词句轻轻赠你：</p> 
@@ -528,6 +569,10 @@
         star.style.top = Math.random() * 100 + '%';
         star.style.animationDelay = Math.random() * 3 + 's';
         star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        // 移动端星星更亮
+        if (window.innerWidth <= 768) {
+          star.style.opacity = Math.random() * 0.8 + 0.2;
+        }
         starsContainer.appendChild(star);
       }
     }
@@ -633,5 +678,4 @@
     });
   </script>
 </body>
-
 </html>
